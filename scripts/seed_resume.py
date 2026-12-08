@@ -1,6 +1,6 @@
 """Load Dhwani Jain's resume into the Career Platform database.
 
-Source: "Dhwani Jain Resume .pdf"
+Source: "Dhwani Jain Resume 2026.pdf"
 
 Re-runnable: wipes the existing profile and its dependent rows, then reloads.
 Dates are month-precision from the resume and stored as the first of the month.
@@ -60,18 +60,32 @@ EDUCATION = [
 
 EXPERIENCE = [
     {
-        "company_name": "HUM Nutrition",
-        "role_title": "Data Analyst Intern",
-        "employment_type": "Internship",
+        "company_name": "Operations and Supply Chain Management",
+        "role_title": "Student Research Assistant",
+        "employment_type": "Part-time",
         "location": "Los Angeles, CA",
+        "start_date": "2026-10-01",
+        "end_date": None,
+        "is_current": 1,
+        "highlights": [
+            "Support a systematic review of 635+ journal papers mapping emerging technologies across 11 supply chain processes to identify research gaps.",
+            "Developed a Python pipeline that pulls bibliographic data from the Crossref REST API with cursor pagination, retry/backoff logic, and on-disk caching; retrieving 12,340 records across 50 academic journals.",
+            "Integrated the Semantic Scholar, OpenAlex, Springer, and Elsevier APIs to fill in missing abstracts, cutting the missing rate from 83% to 10%.",
+        ],
+    },
+    {
+        "company_name": "Independent",
+        "role_title": "AI Solutions Engineer",
+        "employment_type": "Self-employed",
+        "location": "Los Angeles, CA / New York, NY",
         "start_date": "2026-06-01",
         "end_date": None,
         "is_current": 1,
         "highlights": [
-            "Delivered a data-driven commercial growth strategy to client leadership, analyzing 3+ years of HUM Nutrition's Target Corp sales and consumer demand to uncover GLP-1's rise to 56% of monthly sales.",
-            "Evaluated growth through analysis of sales patterns, finding select promotions that drove sales to a 33% lift - informing marketing decisions.",
-            "Automated HUM Nutrition's weekly ULTA Beauty sales reporting into a self-updating omnichannel dashboard (Google Apps Script, Excel) - tracking sell-through, inventory, and forecasting across SKUs, in-store, and e-commerce - cutting 3 hours/week of manual work.",
-            "Backfilled and validated 25 weeks of SKU and channel-level ULTA sales data and built pace-to-plan forecasting against an annual sales goal.",
+            "Build production AI tools and agentic workflows for consumer brands using Python, LLM APIs, and cloud platforms; partnering directly with founders to take prototypes into production.",
+            "Doré Skincare: Built an inventory operating system integrating Shopify, Amazon, and Notion APIs into one database; automated daily syncs and month-end closes, replacing manual pulls from three platforms.",
+            "Apostle: Built an outreach pipeline in Python using the Claude API and Firecrawl web scraping. Engineered a 100-point weighted scoring model with engagement-based filtering and deduplication to generate multi-channel outreach.",
+            "HUM Nutrition: Automated weekly Ulta Beauty sales reporting that loads retail data into PostgreSQL on a GitHub Actions schedule, cutting manual reporting time by 75%.",
         ],
     },
     {
@@ -83,7 +97,7 @@ EXPERIENCE = [
         "end_date": "2026-08-01",
         "is_current": 0,
         "highlights": [
-            "Built 24+ automated ETL pipelines in Python ingesting trade, water, and satellite data from 15+ sources across REST APIs, web scraping, and PDF parsing - standardizing all outputs into a self-archiving schema.",
+            "Built 24+ automated ETL pipelines in Python ingesting trade, water, and satellite data from 15+ sources across REST APIs, web scraping, and PDF parsing – standardizing all outputs into a self-archiving schema.",
             "Led a regression analysis to identify the drivers of Australian rice supply, testing 6 variables across 8 months against two targets using correlation analysis, multi-model OLS regression, and year-over-year detrending.",
             "Synthesized findings into a stakeholder presentation proposing a forecasting approach to close the benchmark model's 50%+ error.",
         ],
@@ -97,23 +111,9 @@ EXPERIENCE = [
         "end_date": "2025-08-01",
         "is_current": 0,
         "highlights": [
-            "Delivered LNG bunkering vessel investment pitch, leveraging maritime datasets and scenario-based financial models to support strategic capital allocation; presented recommendations to 30+ stakeholders.",
-            "Built a predictive risk model using Prophet to forecast vessel incidents; authored a high-visibility report, flagging operational risks.",
-            "Performed on-site fieldwork aboard STI Modest, observing vessel operations and leveraging firsthand data to strengthen model outputs.",
-        ],
-    },
-    {
-        "company_name": "Digital Veterans Legacy Project",
-        "role_title": "Student Research Assistant",
-        "employment_type": "Part-time",
-        "location": "Los Angeles, CA",
-        "start_date": "2025-01-01",
-        "end_date": "2026-08-01",
-        "is_current": 0,
-        "highlights": [
-            "Leading research on biographical information for Veterans Interred at Los Angeles National Cemetery.",
-            "Curating biographies that are uploaded to Veterans Legacy Memorial Website.",
-            "Presented research at LMU's Undergraduate Research Symposium, showcasing findings to the broader research community.",
+            "Evaluated a capital investment in an LNG bunkering vessel to support the company's move toward lower-carbon marine fuels. Built scenario-based financial models from maritime datasets and presented recommendations to 30+ stakeholders, including senior leadership.",
+            "Built a Prophet time-series model to forecast vessel incidents and turned the outputs into a high-visibility risk report that flagged operational and safety exposures for the operations team.",
+            "Completed on-site fieldwork aboard the product tanker STI Modest, working with crew to see vessel operations.",
         ],
     },
     {
@@ -125,29 +125,15 @@ EXPERIENCE = [
         "end_date": "2024-07-01",
         "is_current": 0,
         "highlights": [
-            'Completed the "Building a Database Agent" course on DeepLearning.AI, enhancing data sorting and analysis capabilities.',
-            "Leveraged PowerBI for validating UAT data within operations dashboards and performed detailed KPI analysis for bunker sales.",
-            "Conducted SEO analysis for Geoserve's verticals and competitors to increase online visibility.",
+            "Ran KPI analysis on marine fuel sales and validated UAT data in Power BI operations dashboards.",
+            "Completed database-agent and AI data-retrieval modules (DeepLearning.AI) and applied them to make sorting and analyzing operational data faster.",
         ],
     },
 ]
 
+# The 2026 resume has no Projects section; its two Awards entries carry the
+# project detail, so they appear both here and under ACHIEVEMENTS.
 PROJECTS = [
-    {
-        "title": "L'Oréal Consumer Intelligence Dashboard - Lancôme Whitespace Analysis",
-        "slug": "loreal-consumer-intelligence",
-        "short_description": "End-to-end Consumer & Market Insights pipeline and Streamlit dashboard surfacing product whitespace for Lancôme from 600,000+ Sephora reviews.",
-        "repo_url": "https://github.com/djain2905/loreal-consumer-intelligence",
-        "external_url": None,
-        "featured": 1,
-        "start_date": None,
-        "end_date": None,
-        "highlights": [
-            "Built an end-to-end Consumer & Market Insights (CMI) pipeline; deployed Streamlit dashboard to identify product whitespace opportunities for Lancôme from over 600,000 Sephora reviews.",
-            "Detected and classified consumer desire/need language across 5,951 Lancôme specific reviews into 9 consumer need themes using SQL and regex.",
-            "Automated weekly data pipelines via GitHub Actions and built an LLM-queryable brand knowledge base from 19 scraped sources.",
-        ],
-    },
     {
         "title": "LMU Datathon - 1st Place Winner",
         "slug": "lmu-datathon",
@@ -168,47 +154,36 @@ PROJECTS = [
         "short_description": "Finalist at Manhattan University's Business Analytics Competition 2026; NLP severity classifier and event-study model linking vehicle recalls to abnormal stock returns.",
         "repo_url": None,
         "external_url": None,
-        "featured": 0,
+        "featured": 1,
         "start_date": None,
         "end_date": "2026-01-01",
         "highlights": [
             "Competed against 100+ participants from 21+ universities nationwide.",
-            "Analyzed 18,000+ NHTSA vehicle recalls records (2000-2025); built an NLP severity classifier and event-study model linking recall intensity to abnormal stock returns across 15+ global OEMs.",
-            "Presented real-time investment signals and a back tested buy/avoid framework under live new-data conditions to industry judges.",
+            "Analyzed 18,000+ NHTSA vehicle recalls records; built an NLP severity classifier and event-study model linking recall intensity to abnormal stock returns across 15+ global OEMs.",
+            "Presented real-time investment signals and a back tested buy/avoid framework under live new data conditions.",
         ],
     },
 ]
 
-# (name, category, proficiency_level)
-SKILLS = [
-    ("Microsoft Excel", "Technical", None),
-    ("Microsoft Access", "Technical", None),
-    ("PowerBI", "Technical", None),
-    ("Python", "Technical", None),
-    ("Prophet", "Technical", None),
-    ("pandas", "Technical", None),
-    ("SQL", "Technical", None),
-    ("Java", "Technical", None),
-    ("JSON", "Technical", None),
-    ("Snowflake", "Technical", None),
-    ("Streamlit", "Technical", None),
-    ("dbt", "Technical", None),
-    ("Docker", "Technical", None),
-    ("GitHub Actions", "Technical", None),
-    ("English", "Language", "Fluent"),
-    ("Hindi", "Language", "Fluent"),
-    ("Spanish", "Language", "Fluent"),
-    ("Arabic", "Language", "Fluent"),
-]
+# (name, category, proficiency_level). The page shows names only, so a
+# language's level is part of its display name.
+_TECHNICAL = ["Python", "SQL", "R", "C++", "Java", "JavaScript", "PostgreSQL",
+              "Snowflake", "dbt", "pandas", "Claude API", "Agentic workflows",
+              "NLP", "REST APIs", "ETL"]
+_TOOLS = ["AWS", "Azure", "Docker", "Vercel", "Railway", "Next.js", "Streamlit",
+          "Firecrawl", "Tableau", "Power BI", "Microsoft Excel", "Databricks"]
+SKILLS = (
+    [(n, "Technical", None) for n in _TECHNICAL]
+    + [(n, "Tools", None) for n in _TOOLS]
+    + [
+        ("English (native)", "Language", "Native"),
+        ("Hindi (native)", "Language", "Native"),
+        ("Spanish (conversational)", "Language", "Conversational"),
+        ("Arabic (conversational)", "Language", "Conversational"),
+    ]
+)
 
-CERTIFICATIONS = [
-    {
-        "name": "Building a Database Agent",
-        "issuer": "DeepLearning.AI",
-        "date_earned": "2024-06-01",
-        "credential_url": None,
-    },
-]
+CERTIFICATIONS: list[dict] = []
 
 ACHIEVEMENTS = [
     {
@@ -222,24 +197,6 @@ ACHIEVEMENTS = [
         "description": "Finalist against 100+ participants from 21+ universities nationwide.",
         "date_earned": "2026-01-01",
         "source": "Manhattan University",
-    },
-    {
-        "title": "Presenter - LMU Undergraduate Research Symposium",
-        "description": "Presented Digital Veterans Legacy Project research to the broader research community.",
-        "date_earned": None,
-        "source": "Loyola Marymount University",
-    },
-    {
-        "title": "Treasurer - National Honor Society",
-        "description": None,
-        "date_earned": None,
-        "source": "National Honor Society",
-    },
-    {
-        "title": 'Founder - "Let\'s Talk About It"',
-        "description": None,
-        "date_earned": None,
-        "source": None,
     },
 ]
 

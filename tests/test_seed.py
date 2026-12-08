@@ -6,9 +6,9 @@ from scripts.seed_resume import seed
 
 EXPECTED = {
     "person_profile": 1, "contact_method": 4, "education_record": 2,
-    "role_experience": 5, "experience_highlight": 16, "project": 3,
-    "project_highlight": 8, "skill": 18, "skill_proficiency": 18,
-    "certification": 1, "achievement": 5,
+    "role_experience": 5, "experience_highlight": 15, "project": 2,
+    "project_highlight": 5, "skill": 31, "skill_proficiency": 31,
+    "certification": 0, "achievement": 2,
 }
 
 
@@ -28,5 +28,5 @@ def test_seeded_page_renders_and_hides_the_phone(empty_db, tmp_path):
         seed(conn)
     data, source = repository.load_profile(database_url=empty_db, snapshot_path=tmp_path / "s.json")
     assert source == "live"
-    assert data["experience"][0]["date_range"] == "Jun 2026 – Present"
+    assert data["experience"][0]["date_range"] == "Oct 2026 – Present"
     assert "phone" not in [c["type"] for c in data["contacts"]]
