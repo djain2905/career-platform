@@ -327,6 +327,8 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; }
 .post > .note { margin: 0 0 0.5rem; }
 .post section { padding-block: 0.25rem 1rem; }
 .post section > p:first-child { margin-top: 0; }
-.post-figure { margin: 1.25rem auto; max-width: 340px; }
+.post-figure { float: right; width: 200px; margin: 0.3rem 0 0.75rem 1.25rem; }
+.post section::after { content: ""; display: block; clear: both; }
+@media (max-width: 560px) { .post-figure { float: none; width: 60%; margin: 1rem auto; } }
 .post-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--muted); border-radius: 8px; }
 .post-figure figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
