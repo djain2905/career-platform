@@ -39,6 +39,6 @@ def test_only_template_pages_serve_html():
         r.path for r in app.routes
         if isinstance(r, APIRoute) and r.response_class is not HTMLResponse
     }
-    assert html_routes == {"/", "/privacy"}
+    assert html_routes == {"/", "/privacy", "/blog/mlflow-triage"}
     assert other_routes == {"/health"}
     assert app.docs_url is None and app.redoc_url is None and app.openapi_url is None

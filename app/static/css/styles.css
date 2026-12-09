@@ -321,3 +321,8 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; }
   a { color: #000000; text-decoration: underline; }
   .wrap { width: 100%; padding-inline: 0; }
 }
+
+/* Blog post figure */
+.post-figure { margin: 1.5rem 0; max-width: var(--measure); }
+.post-figure img { display: block; width: 100%; height: auto; border: 1px solid currentColor; border-radius: 8px; }
+.post-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8; }

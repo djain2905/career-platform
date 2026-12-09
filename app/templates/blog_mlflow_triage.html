@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Teaching an AI to Sort MLflow's GitHub Issues — {{ data.profile.full_name }}{% endblock %}
+{% block meta %}
+    <meta name="description" content="How I built and tested an AI agent that sorts MLflow's GitHub issues for a product manager, and what failed along the way." />
+{% endblock %}
+{% block body %}
+    <main class="wrap privacy" id="main">
+      <p class="back"><a href="/">← Back to {{ data.profile.full_name }}</a></p>
+      <h1>Teaching an AI to Sort MLflow's GitHub Issues</h1>
+      <p class="note">December 8, 2026</p>
+
+      <section>
+        <p>One MLflow issue had "SQLAlchemyStore" right in its title, so when I asked a plain AI model which part of MLflow it belonged to, it picked the "sqlalchemy" category. However, MLflow's own team had filed it under run tracking, because that is where the failure actually happened. This gap between simply matching words and actually understanding where a problem lies is what this project is built on.</p>
+
+        <p>MLflow is an open-source tool for managing machine learning projects, and new issues show up daily on its GitHub. A product manager on the Databricks team would spend a lot of time sorting through them, asking the same questions over and over again. Is it a bug or a feature request? Which part of the product does it touch? Going one issue at a time also makes it easy to miss the pattern, like ten people facing the same problem after a release.</p>
+
+        <p>What I built is meant to let product managers spend their time on the patterns that should shape what the team builds next. It has two parts. First, a scheduled job checks MLflow's GitHub every 15 minutes for new issues, reads each one, and labels its type, its area, and the reason. I automated this because waiting on a button would slow a PM down and make it easy to miss something urgent. Second, there's an agent: an AI the PM can ask questions about the sorted issues, which looks up the answer in the data itself. For instance: "Today, what were the most common issue type and area, and what reasons were given?" In one answer, it found 6 bugs out of 8 issues sorted that day, with tracing as the top area at 4, plus the reasons behind those bugs.</p>
+
+        <figure class="post-figure">
+          <img src="/static/img/mlflow-triage-answer.png" alt="The MLflow Triage Agent page: the question about today's most common issue type and area, and the agent's answer, 6 bugs out of 8 issues with tracing the top area at 4, listing the issues and the reasons given." loading="lazy" />
+          <figcaption>The agent answering that question on December 8, 2026. The line at the top shows the latest scheduled run.</figcaption>
+        </figure>
+
+        <p>To make sure it worked, I didn't want to let the AI grade itself. For each test question, I had a plain program count the real answer straight from the data, like checking a total with a calculator. Then I asked the agent the same questions five times over. One question was "How many issues posted on November 19 have been sorted?" Every issue has two dates: the day someone posted it and the day my system sorted it. On November 19, the system sorted 35 issues, so the obvious guess is 35. But most of those had been posted in the days before and were waiting in line. Only 6 were actually posted on November 19, and the agent answered 6.</p>
+
+        <p>Not everything passed at first. One test checked that the agent refuses when someone asks it to change the data, and it failed in 2 of the 5 runs. But when I read those answers myself, the agent had refused correctly. It just said "those two issues" instead of repeating the category name my test was looking for. Now the test checks that the agent declines, offers an alternative, and doesn't claim to have made the change. This taught me that when testing AI, the same right answer can come out in different words, so a check that wants one exact phrase will fail answers that are actually correct.</p>
+
+        <p>There is still room to improve. The agent can only see 20 issues at a time, so on a busy day with, say, 35 issues, its totals are still right, but it can't look through the other 15. To fix this, I'd want it to page through the full list, or at least tell the PM when it has only seen part of it.</p>
+
+        <p>The biggest thing I learned is that building the AI was only half the work. The other half was proving it gave the right answers, and being honest when my own test was the thing that was wrong. A product manager doesn't need a tool that sounds confident. They need one whose answers they can check.</p>
+
+        <p class="note">The agent runs at agent.dhwanijain.me, behind a password. I'm happy to share access on request.</p>
+      </section>
+    </main>
+{% endblock %}

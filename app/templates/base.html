@@ -24,7 +24,7 @@
     <footer class="wrap">
       <p>{{ data.profile.full_name }}{% if data.contacts %} ·
         {% for c in data.contacts %}<a href="{{ c.url }}"{% if c.url.startswith('http') %} rel="noopener noreferrer"{% endif %}>{{ c.label }}</a> · {% endfor %}
-      {% else %} · {% endif %}<a href="/privacy">Privacy</a></p>
+      {% else %} · {% endif %}<a href="/blog/mlflow-triage">Blog</a> · <a href="/privacy">Privacy</a></p>
     </footer>
     {% block scripts %}{% endblock %}
   </body>

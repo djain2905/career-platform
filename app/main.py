@@ -44,3 +44,13 @@ async def privacy(request: Request):
         "privacy.html",
         {"request": request, "app_name": APP_NAME, "data": data, "source": source},
     )
+
+
+@app.get("/blog/mlflow-triage", response_class=HTMLResponse)
+def blog_mlflow_triage(request: Request):
+    # Static post; the profile is only loaded for the page title and footer links.
+    data, source = load_profile()
+    return templates.TemplateResponse(
+        "blog_mlflow_triage.html",
+        {"request": request, "app_name": APP_NAME, "data": data, "source": source},
+    )

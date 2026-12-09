@@ -80,3 +80,13 @@ def test_recovery_needs_no_restart(db, use_db):
     status, html = get_home()
     assert status == 200
     assert "Test Project" in html
+
+
+def test_blog_post_renders():
+    scope = {"type": "http", "method": "GET", "path": "/blog/mlflow-triage", "headers": [],
+             "query_string": b""}
+    response = main.blog_mlflow_triage(Request(scope))
+    body = response.body.decode()
+    assert response.status_code == 200
+    assert "Teaching an AI to Sort MLflow" in body
+    assert "/static/img/mlflow-triage-answer.png" in body
