@@ -322,7 +322,11 @@ footer a { min-height: 44px; display: inline-flex; align-items: center; }
   .wrap { width: 100%; padding-inline: 0; }
 }
 
-/* Blog post figure */
-.post-figure { margin: 1.5rem 0; max-width: var(--measure); }
-.post-figure img { display: block; width: 100%; height: auto; border: 1px solid currentColor; border-radius: 8px; }
-.post-figure figcaption { margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8; }
+/* Blog post: tighter than the privacy page it borrows from, and a smaller picture */
+.post h1 { margin-bottom: 0.1rem; }
+.post > .note { margin: 0 0 0.5rem; }
+.post section { padding-block: 0.25rem 1rem; }
+.post section > p:first-child { margin-top: 0; }
+.post-figure { margin: 1.25rem auto; max-width: 340px; }
+.post-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--muted); border-radius: 8px; }
+.post-figure figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
