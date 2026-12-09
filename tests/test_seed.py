@@ -6,7 +6,7 @@ from scripts.seed_resume import seed
 
 EXPECTED = {
     "person_profile": 1, "contact_method": 4, "education_record": 2,
-    "role_experience": 5, "experience_highlight": 15, "project": 2,
+    "role_experience": 5, "experience_highlight": 15, "project": 3,
     "project_highlight": 5, "skill": 31, "skill_proficiency": 31,
     "certification": 0, "achievement": 2,
 }

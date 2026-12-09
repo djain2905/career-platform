@@ -1,6 +1,6 @@
 """Load Dhwani Jain's resume into the Career Platform database.
 
-Source: "Dhwani Jain Resume 2026.pdf"
+Source: "Dhwani Jain Resume (Updated).pdf"
 
 Re-runnable: wipes the existing profile and its dependent rows, then reloads.
 Dates are month-precision from the resume and stored as the first of the month.
@@ -40,9 +40,9 @@ EDUCATION = [
         "end_date": "2027-05-01",
         "is_expected": 1,
         "description": (
-            "Coursework: Network Cloud Computing, Systems Analysis Design, "
-            "Computer Systems Organization, Data Structures and Applications, "
-            "Database Management Systems, Developing Business Applications using SQL, "
+            "Coursework: Network & Cloud Computing, Systems Analysis & Design, "
+            "Computer Systems Organization, Data Structures & Applications, "
+            "Database Management Systems, Business Applications using SQL, "
             "Computer Programming, Computer Graphics"
         ),
     },
@@ -68,9 +68,9 @@ EXPERIENCE = [
         "end_date": None,
         "is_current": 1,
         "highlights": [
-            "Support a systematic review of 635+ journal papers mapping emerging technologies across 11 supply chain processes to identify research gaps.",
-            "Developed a Python pipeline that pulls bibliographic data from the Crossref REST API with cursor pagination, retry/backoff logic, and on-disk caching; retrieving 12,340 records across 50 academic journals.",
-            "Integrated the Semantic Scholar, OpenAlex, Springer, and Elsevier APIs to fill in missing abstracts, cutting the missing rate from 83% to 10%.",
+            "Support a systematic review of 635+ papers mapping emerging tech across 11 supply chain processes to identify research gaps.",
+            "Developed a Python pipeline that pulls bibliographic data from the Crossref REST API with cursor pagination, retry/backoff logic, and on-disk caching, retrieving 12,340 records across 50 academic journals.",
+            "Integrated Semantic Scholar, OpenAlex, Springer, and Elsevier APIs, cutting missing abstracts from 83% to 10%.",
         ],
     },
     {
@@ -99,7 +99,7 @@ EXPERIENCE = [
         "highlights": [
             "Built 24+ automated ETL pipelines in Python ingesting trade, water, and satellite data from 15+ sources across REST APIs, web scraping, and PDF parsing – standardizing all outputs into a self-archiving schema.",
             "Led a regression analysis to identify the drivers of Australian rice supply, testing 6 variables across 8 months against two targets using correlation analysis, multi-model OLS regression, and year-over-year detrending.",
-            "Synthesized findings into a stakeholder presentation proposing a forecasting approach to close the benchmark model's 50%+ error.",
+            "Presented findings to stakeholders, proposing a forecasting approach to close the benchmark model's 50%+ error.",
         ],
     },
     {
@@ -111,7 +111,7 @@ EXPERIENCE = [
         "end_date": "2025-08-01",
         "is_current": 0,
         "highlights": [
-            "Evaluated a capital investment in an LNG bunkering vessel to support the company's move toward lower-carbon marine fuels. Built scenario-based financial models from maritime datasets and presented recommendations to 30+ stakeholders, including senior leadership.",
+            "Evaluated a capital investment in an LNG bunkering vessel supporting the shift to lower-carbon fuels; built scenario-based financial models and presented to 30+ stakeholders, including senior leadership.",
             "Built a Prophet time-series model to forecast vessel incidents and turned the outputs into a high-visibility risk report that flagged operational and safety exposures for the operations team.",
             "Completed on-site fieldwork aboard the product tanker STI Modest, working with crew to see vessel operations.",
         ],
@@ -126,14 +126,29 @@ EXPERIENCE = [
         "is_current": 0,
         "highlights": [
             "Ran KPI analysis on marine fuel sales and validated UAT data in Power BI operations dashboards.",
-            "Completed database-agent and AI data-retrieval modules (DeepLearning.AI) and applied them to make sorting and analyzing operational data faster.",
+            "Completed DeepLearning.AI database-agent and AI data-retrieval modules; applied them to speed up operational data analysis.",
         ],
     },
 ]
 
-# The 2026 resume has no Projects section; its two Awards entries carry the
-# project detail, so they appear both here and under ACHIEVEMENTS.
+# The resume's "Awards and Projects" section: the MLflow agent is a project;
+# the two competition entries carry project detail, so they appear both here
+# and under ACHIEVEMENTS.
 PROJECTS = [
+    {
+        "title": "MLflow Triage Agent",
+        "slug": "mlflow-triage-agent",
+        "short_description": "AI agent on AWS that sorts MLflow's GitHub issues for a product manager and answers questions about which bugs and feature requests are coming in, in which product areas, and why.",
+        "repo_url": None,
+        "external_url": "/blog/mlflow-triage",
+        "featured": 1,
+        "start_date": None,
+        "end_date": None,
+        "highlights": [
+            "Built a scheduled pipeline on AWS (EC2, RDS, PostgreSQL) that pulls new MLflow GitHub issues every 15 minutes and labels each by type, product area, and reason with the Claude API.",
+            "Built an AI agent with a read-only database tool, step limit, and refusal rules; evaluated with code-checked Promptfoo tests.",
+        ],
+    },
     {
         "title": "LMU Datathon - 1st Place Winner",
         "slug": "lmu-datathon",
@@ -144,8 +159,7 @@ PROJECTS = [
         "start_date": None,
         "end_date": None,
         "highlights": [
-            "Competed against 150+ participants from 18+ universities.",
-            "Analyzed the impact of meal break regulations on EMT operations using Python, SQL, and Excel; presented findings to 10+ industry judges.",
+            "Competed against 150+ participants from 18+ universities; analyzed how meal break regulations affect EMT operations using Python, SQL, and Excel; presented to 10+ industry judges.",
         ],
     },
     {
@@ -158,9 +172,8 @@ PROJECTS = [
         "start_date": None,
         "end_date": "2026-01-01",
         "highlights": [
-            "Competed against 100+ participants from 21+ universities nationwide.",
-            "Analyzed 18,000+ NHTSA vehicle recalls records; built an NLP severity classifier and event-study model linking recall intensity to abnormal stock returns across 15+ global OEMs.",
-            "Presented real-time investment signals and a back tested buy/avoid framework under live new data conditions.",
+            "Competed against 100+ participants from 21+ universities; analyzed 18,000+ NHTSA vehicle recall records; built an NLP severity classifier and event-study model linking recall intensity to abnormal stock returns across 15+ global OEMs.",
+            "Presented real-time investment signals and a backtested buy/avoid framework under live new data conditions.",
         ],
     },
 ]
